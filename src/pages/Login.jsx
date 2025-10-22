@@ -10,10 +10,25 @@ const Login = () => {
   const handleLogin = (e) => {
     e.preventDefault();
 
-    // Dummy authentication logic (replace with real backend or Firebase)
-    if (email === "user@example.com" && password === "123456") {
-      localStorage.setItem("user", email);
-      navigate("/"); // redirect to home page
+    // Define admin and user credentials
+    const ADMIN_EMAIL = "admin@example.com";
+    const USER_EMAIL = "user@example.com";
+    const DUMMY_PASSWORD = "123456";
+
+    let userToSave = null;
+
+    if (email === ADMIN_EMAIL && password === DUMMY_PASSWORD) {
+      // This is an admin user
+      userToSave = { email, role: 'admin' };
+    } else if (email === USER_EMAIL && password === DUMMY_PASSWORD) {
+      // This is a regular user
+      userToSave = { email, role: 'user' };
+    }
+
+    if (userToSave) {
+      // Save user object (with role) to localStorage
+      localStorage.setItem("user", JSON.stringify(userToSave));
+      navigate("/"); // Redirect to home page after login
     } else {
       setError("Invalid email or password");
     }
